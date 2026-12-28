@@ -1,21 +1,13 @@
-/**
- * @typedef Events
- * @property {number} id
- * @property {string} name
- * @property {string} description
- * @property {string} date
- * @property {string} location
- */
 
 const BASE = "https://fsa-crud-2aa9294fe819.herokuapp.com/api";
-const COHORT = "/2109-CPU-RM-WEB-PT"; 
-const RESOURCE = "/events";
-const API = BASE + COHORT + RESOURCE;
+const COHORT = "/2109-CPU-RM-WEB-PT";  // Make sure to change this!
+const API = BASE + COHORT;
 
 // Global state
 //let declares variables whose values can be reassigned later as the user interacts with the app.
-let parties = []; //arrays ([]) to hold lists of data fetched from a backend server.
-let selectedParty; //declared without a value (making it undefined initially) to track whichever single party a user clicks on or selects.
+// === State ===
+let parties = [];
+let selectedParty;
 let rsvps = [];
 let guests = [];
 
@@ -24,7 +16,7 @@ async function getParties() { //asynchronous function to pause and wait for netw
   // *try and catch* block to handle errors that may occur during the fetch operation.
     try { 
         //If anything inside try fails (like a lost internet connection or a broken server),
-    const response = await fetch(API); 
+    const response = await fetch(API + "/events"); 
     //Sends a GET request to the events endpoint of a base API URL and waits for the server to reply.
     const result = await response.json(); 
     //Reads the raw response from the server and parses it from JSON text into a usable JavaScript object.
@@ -42,7 +34,7 @@ async function getParties() { //asynchronous function to pause and wait for netw
 
 async function getParty(id) { //• asynchronous function takes party's id as a parameter.
   try {
-    const response = await fetch(`${API}/${id}`); //Uses string concatenation (+) to build the full destination URL. 
+    const response = await fetch(API + "/events/" + id); //Uses string concatenation (+) to build the full destination URL. 
                                                         //For example, if API is "https://example.com" and id is 5, this creates "https://example.com".
     const result = await response.json();
     selectedParty = result.data;
@@ -55,7 +47,7 @@ async function getParty(id) { //• asynchronous function takes party's id as a 
 //update rsvps
 async function getRsvps() { 
   try {
-    const response = await fetch(`${BASE}${COHORT}/rsvps`); //Sends a GET request and waits for the server to reply. 
+    const response = await fetch(API + "/rsvps"); //Sends a GET request and waits for the server to reply. 
     const result = await response.json();
     rsvps = result.data;        
     render(); 
@@ -68,7 +60,7 @@ async function getRsvps() {
 //update guests
 async function getGuests() {
   try {
-    const response = await fetch(`${BASE}${COHORT}/guests`);
+    const response = await fetch(API + "/guests");
     const result = await response.json();
     guests = result.data;
     render();
