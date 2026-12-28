@@ -71,15 +71,18 @@ async function getGuests() {
 
 //=== components ===
 
-function PartyListItem(party) {
-  const $li = document.createElement("li");
+function PartyListItem(party) { //Defines a reusable UI component function that accepts a party object (like id and name).
+  const $li = document.createElement("li"); //Creates a new, empty <li> (list item) DOM element in memory. 
 
-  if (party.id === selectedParty?.id) {
-    $li.classList.add("selected");
+  if (party.id === selectedParty?.id) { //Checks if this specific party matches a globally tracked selectedParty. The ?. 
+                                       //operator is optional chaining, which prevents errors if selectedParty is undefined.
+    $li.classList.add("selected"); //If the IDs match, it adds the CSS class "selected" to the <li> 
+                                  //so it can be visually styled differently (e.g., highlighted).
   }
 
+  //Injects an anchor (<a>) tag inside the list item displaying the party's name. 
   $li.innerHTML = `
-    <a href="#selected">${party.name}</a>
+    <a href="#selected">${party.name}</a> 
   `;
   $li.addEventListener("click", () => getParty(party.id));
   return $li;
